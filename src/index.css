@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+
+  --color-main-bg: white;
+  --color-main-text: #0f172a;
+  --color-card-bg: #f8fafc;
+}
+
+.dark {
+
+  --color-main-bg: #0a0a0c;
+  --color-main-text: white;
+  --color-card-bg: #12121a;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--color-main-bg);
+    color: var(--color-main-text);
+    transition: all 0.5s ease;
+  }
+}
+
+
+@media print {
+  body {
+    background: white;
+  }
+
+  button {
+    display: none;
+  }
+}
